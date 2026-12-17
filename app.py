@@ -22,7 +22,7 @@ def index():
 @app.route("/users/search")
 def search_users():
     name = request.args.get("name", "")
-    rows = get_db().execute("SELECT id, name FROM users WHERE name = ?", (name,)).fetchall()
+    rows = get_db().execute("SELECT id, name FROM users WHERE name = '" + name + "'").fetchall()
     return jsonify(rows)
 
 
