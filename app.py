@@ -27,7 +27,6 @@ def search_users():
 
 
 @app.route("/admin/users/<int:user_id>", methods=["DELETE"])
-@login_required
 def delete_user(user_id):
     get_db().execute("DELETE FROM users WHERE id = ?", (user_id,))
     return "", 204
